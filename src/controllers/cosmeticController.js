@@ -44,14 +44,22 @@ async CreateCosmetic(req, res) {
   }
 
 
-  async GetCosmetic(req, res) {
- try {
-      const cosmetic = await Cosmetic.find();
-      res.status(200).json(dish);
-    } catch (err) {
-      console.log("Ошибка при получении каталога: " + err);
-    }
+  async Getcosm(req, res) {
+  try {
+    const { categoryId, brand, price } = req.query;
+    const filter = {};
+
+    if (categoryId) filter.categoryId = categoryId;
+    if (brand) filter.brand = brand;
+    if (price) filter.price = { $lte: Number(price) };
+
+    const cosmetic = await Cosmetic.find(filter);
+    res.status(200).json(cosmetic);
+  } catch (err) {
+    console.log("Ошибка при получении ухода: " + err);
+    res.status(500).json({ message: "Ошибка при получении ухода" });
   }
+}
 
   async GetCosmetic(req, res) {
     try {
